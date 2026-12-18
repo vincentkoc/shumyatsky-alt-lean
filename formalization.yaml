@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Shumyatsky's theorem: alternating groups and coprime-order commutators (Kourovka 18.117)"
+  description: >-
+    A complete Lean 4 / Mathlib proof of Shumyatsky's theorem that for every n >= 5, every
+    element of the alternating group A_n is a commutator of two elements of A_n whose orders
+    are coprime. This is the alternating-group case of Problem 18.117 of the Kourovka Notebook.
+    The compared statement is taken verbatim from the formal-conjectures repository. The proof
+    follows the explicit permutation constructions of Shumyatsky (2015), Theorem 3.1, and
+    obtains the stronger conclusion proved there: one factor has order dividing 4 and the
+    other has odd order. Permutations are decomposed into disjoint cycles, the cycles are
+    grouped into odd cycles, pairs of even cycles and small blocks, explicit commutator
+    representations are given for each block, and the representations are combined.
+  authors:
+    - "vincentkoc"
+  license: "MIT"
+  responsible_maintainers:
+    - "vincentkoc"
+
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20B30", "20D60", "20F12"]
+
+sources:
+  - title: "Commutators of elements of coprime orders in finite groups"
+    authors:
+      - "Pavel Shumyatsky"
+    id: "arxiv:1208.3177"
+    type: "article"
+    location: "Forum Math. 27 (2015), 575-583"
+    relationship: "formalizes"
+    note: "Theorem 3.1, the alternating-group case, is formalized following the paper's explicit constructions."
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "The Kourovka Notebook"
+    authors:
+      - "eds. E. I. Khukhro, V. D. Mazurov"
+    id: "arxiv:1401.0300"
+    type: "book"
+    relationship: "other"
+    note: "Problem 18.117 asks the question for all nonabelian finite simple groups; only the alternating-group case is formalized here."
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/cf95275ab9c511809aadb90ee53855a2c9054188/FormalConjectures/Kourovka/18_117.lean"
+    relationship: "other"
+    note: "Source of the compared statement (statement only, with sorry)."
+
+status:
+  scope: >-
+    The statement is proved in full: for every natural number n >= 5 and every element of the
+    alternating group on Fin n. The general question of Problem 18.117 for arbitrary
+    nonabelian finite simple groups is not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Grok Bot"]
+      framework: "Grok Bot"
+      tool_setup: >-
+        AI-assisted: an AI agent wrote the Lean code and formalized the proof route from the
+        open arXiv version of Shumyatsky's paper, compiling against Mathlib with the Lean
+        toolchain. The repository owner directed the work.
+      cost:
+        wall_time: "about one day of agent time"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Task-level instructions: formalize the alternating-group case of Kourovka 18.117 without sorry, checking #print axioms."
+  spend_usd: "not tracked"
+  notes: >-
+    The proof development was written by an AI agent and checked by the Lean kernel. Human
+    involvement consisted of directing the project; there was no line-by-line human review.
+
+fidelity:
+  divergences: >-
+    The compared statement matches the formal-conjectures statement verbatim. The proof
+    follows Shumyatsky's explicit constructions for odd cycles, pairs of even cycles and the
+    small base configurations, and combines them over the disjoint cycle decomposition of an
+    even permutation. The formalization works throughout with permutations of Fin n and
+    transports representations along conjugations and disjoint sums.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statement was compared with the formal-conjectures source by type-checking it against
+    the upstream declaration. No independent human review of the mathematics.
+
+alignment:
+  namespace: "Kourovka.«18.117»"
+  statements:
+    - source: "Shumyatsky (2015), Theorem 3.1"
+      lean: "Kourovka.«18.117».kourovka_18_117.variants.alternating"
+      module: "Challenge"
+      status: "proved"
+      note: "Every element of A_n, n >= 5, is a commutator of two elements of coprime orders."
+
+acknowledgements: "Mathlib; the formal-conjectures project for the statement."
