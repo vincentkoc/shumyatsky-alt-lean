@@ -97,9 +97,13 @@ alignment:
   namespace: "Kourovka.«18.117»"
   statements:
     - source: "Shumyatsky (2015), Theorem 3.1"
-      lean: "Kourovka.«18.117».kourovka_18_117.variants.alternating"
+      lean: "Kourovka.kourovka_18_117_variants_alternating"
       module: "Challenge"
       status: "proved"
-      note: "Every element of A_n, n >= 5, is a commutator of two elements of coprime orders."
+      note: >-
+        Every element of A_n, n >= 5, is a commutator of two elements of coprime orders. This
+        declaration restates Kourovka.«18.117».kourovka_18_117.variants.alternating, which is
+        declared verbatim in the same files; the restated name is used because the comparator
+        configuration accepts only canonical identifier components.
 
 acknowledgements: "Mathlib; the formal-conjectures project for the statement."

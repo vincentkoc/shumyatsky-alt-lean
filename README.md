@@ -19,6 +19,15 @@ proof route were written by an AI agent (Grok Bot) under the direction of the re
 owner, and checked by Lean. No human expert has reviewed the mathematics beyond what the
 Lean kernel checks; the trusted surface is `Challenge.lean`.
 
+## Compared declaration
+
+Palomar's comparator configuration accepts only declaration names made of canonical identifier
+components, and the upstream name contains the escaped component `«18.117»`. `Challenge.lean` and
+`Solution.lean` therefore declare the upstream statement verbatim as
+`Kourovka.«18.117».kourovka_18_117.variants.alternating` and restate it as
+`Kourovka.kourovka_18_117_variants_alternating`, which is the declaration listed in
+[`comparator.json`](comparator.json).
+
 ## Proof outline
 
 The development follows the explicit permutation constructions in Shumyatsky's proof, with the

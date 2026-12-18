@@ -24,4 +24,17 @@ theorem kourovka_18_117.variants.alternating (n : ℕ) (hn : 5 ≤ n) :
       g = ⁅x, y⁆ ∧ Nat.Coprime (orderOf x) (orderOf y) :=
   ShumyatskyAlt.kourovka_18_117_variants_alternating n hn
 
+
 end Kourovka.«18.117»
+
+namespace Kourovka
+/-- The same statement as `kourovka_18_117.variants.alternating`, under a name whose components
+are plain identifiers (Palomar's comparator configuration accepts only canonical identifier
+components, so the upstream name, which contains the escaped component `«18.117»`, cannot be
+listed there). -/
+theorem kourovka_18_117_variants_alternating (n : ℕ) (hn : 5 ≤ n) :
+    ∀ g : alternatingGroup (Fin n), ∃ x y : alternatingGroup (Fin n),
+      g = ⁅x, y⁆ ∧ Nat.Coprime (orderOf x) (orderOf y) :=
+  Kourovka.«18.117».kourovka_18_117.variants.alternating n hn
+
+end Kourovka
